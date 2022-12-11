@@ -10,7 +10,7 @@ pipeline {
             steps {
                 sh """
                 docker run --rm -v ${env.WORKSPACE}:/src/tt-rss/lib/local \
-                    --workdir /src/tt-rss registry.fakecake.org/cthulhoo/ttrss-fpm-pgsql-static:latest\
+                    --workdir /src/tt-rss cthulhoo/ttrss-fpm-pgsql-static:latest \
                     php81 ./vendor/bin/phpstan analyse lib/local --memory-limit=1G
                 """
             }
